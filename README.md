@@ -6,7 +6,7 @@
   Formulate a C program to convert a given decimal number into its binary equivalent and display it.
 # Date : 
 # Aim:
-To formulate a C program to convert a decimal number into its binary equivalent and display it.
+  To formulate a C program to convert a decimal number into its binary equivalent and display it.
 # Algorithm:
 ### Step 1:
   Start
@@ -28,7 +28,41 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, binary[32], i = 0, j;
+
+    printf("Enter a non-negative decimal integer: ");
+    if (scanf("%d", &num) != 1 || num < 0) {
+        printf("Invalid input. Please enter a non-negative integer.\n");
+        return 1;
+    }
+
+    if (num == 0) {
+        printf("Binary equivalent: 0\n");
+        return 0;
+    }
+
+    while (num > 0) {
+        binary[i] = num % 2;
+        num = num / 2;
+        i++;
+    }
+
+    printf("Binary equivalent: ");
+    for (j = i - 1; j >= 0; j--) {
+        printf("%d", binary[j]);
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/c8235d8a-e4b8-4509-80d2-84433aff7008" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +101,61 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int rows, cols, i, j, k;
+    int mat[50][50];
+    int found = 0;
+
+    printf("Enter number of rows and columns: ");
+    if (scanf("%d %d", &rows, &cols) != 2 || rows <= 0 || cols <= 0 || rows > 50 || cols > 50) {
+        printf("Invalid matrix dimensions.\n");
+        return 1;
+    }
+
+    printf("Enter elements of the matrix:\n");
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    for (i = 0; i < rows; i++) {
+        int minRow = mat[i][0];
+        int colIndex = 0;
+
+        for (j = 1; j < cols; j++) {
+            if (mat[i][j] < minRow) {
+                minRow = mat[i][j];
+                colIndex = j;
+            }
+        }
+
+        int isSaddle = 1;
+        for (k = 0; k < rows; k++) {
+            if (mat[k][colIndex] > minRow) {
+                isSaddle = 0;
+                break;
+            }
+        }
+
+        if (isSaddle == 1) {
+            printf("Saddle point found: %d at position (Row %d, Column %d)\n", minRow, i + 1, colIndex + 1);
+            found = 1;
+        }
+    }
+
+    if (found == 0) {
+        printf("No saddle point exists in the given matrix.\n");
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/52dd5bad-d135-4d2f-a240-5e65eb3cf67b" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,6 +189,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100], temp;
+    int i, len;
+
+    printf("Enter a string: ");
+    if (fgets(str, sizeof(str), stdin) == NULL) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    len = strlen(str);
+    if (len > 0 && str[len - 1] == '\n') {
+        str[len - 1] = '\0';
+        len--;
+    }
+
+    for (i = 0; i < len / 2; i++) {
+        temp = str[i];
+        str[i] = str[len - 1 - i];
+        str[len - 1 - i] = temp;
+    }
+
+    printf("Reversed string: %s\n", str);
+
+    return 0;
+}
+
 # Output:
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -135,7 +253,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100];
+    int freq[256] = {0};
+    int i, len;
+
+    printf("Enter a string: ");
+    if (fgets(str, sizeof(str), stdin) == NULL) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    len = strlen(str);
+    if (len > 0 && str[len - 1] == '\n') {
+        str[len - 1] = '\0';
+        len--;
+    }
+
+    for (i = 0; i < len; i++) {
+        freq[(unsigned char)str[i]]++;
+    }
+
+    printf("Character frequencies:\n");
+    for (i = 0; i < len; i++) {
+        if (freq[(unsigned char)str[i]] > 0) {
+            printf("'%c' : %d\n", str[i], freq[(unsigned char)str[i]]);
+            freq[(unsigned char)str[i]] = 0;
+        }
+    }
+
+    return 0;
+}
+
 # Output:
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +324,59 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[500];
+    char words[100][50];
+    int count = 0, i, isDuplicate;
+
+    printf("Enter a string: ");
+    if (fgets(str, sizeof(str), stdin) == NULL) {
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    size_t len = strlen(str);
+    if (len > 0 && str[len - 1] == '\n') {
+        str[len - 1] = '\0';
+    }
+
+    char *token = strtok(str, " \t");
+    while (token != NULL) {
+        isDuplicate = 0;
+
+        for (i = 0; i < count; i++) {
+            if (strcmp(words[i], token) == 0) {
+                isDuplicate = 1;
+                break;
+            }
+        }
+
+        if (isDuplicate == 0) {
+            strcpy(words[count], token);
+            count++;
+        }
+
+        token = strtok(NULL, " \t");
+    }
+
+    printf("String with unique words: ");
+    for (i = 0; i < count; i++) {
+        printf("%s", words[i]);
+        if (i < count - 1) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e3dffd9a-5856-4a50-8417-6bd3ea4d018f" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
